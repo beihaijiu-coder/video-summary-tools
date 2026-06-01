@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>B站 UP 主充电排行榜</title>
+    <link rel="stylesheet" href="/charge/styles.css" />
+  </head>
+  <body>
+    <main class="ranking-app">
+      <header class="toolbar">
+        <div class="period-tabs" role="tablist" aria-label="榜单周期">
+          <button class="period-tab" type="button" data-period="day">日榜</button>
+          <button class="period-tab" type="button" data-period="week">周榜</button>
+          <button class="period-tab is-active" type="button" data-period="month">月榜</button>
+        </div>
+
+        <label class="month-select">
+          <span>榜单月份</span>
+          <select id="monthSelect" aria-label="榜单月份">
+            <option value="2026-05-30">2026年05月</option>
+          </select>
+        </label>
+
+        <label class="search-box">
+          <span>查询 UP 主</span>
+          <input id="searchInput" type="search" placeholder="输入 UP 主昵称或 UID" autocomplete="off" />
+        </label>
+
+        <a class="export-button" id="exportButton" href="/api/charge-ranking/export?period=month&date=2026-05-30">
+          <span aria-hidden="true">⇩</span>
+          导出
+        </a>
+      </header>
+
+      <section class="meta-strip" aria-live="polite">
+        <div>
+          <strong id="dataTitle">B站 UP 主充电月榜</strong>
+          <span id="dataMeta">读取本地快照中</span>
+        </div>
+        <p id="dataNote">数据快照截至 2026-05-30；新增人数优先使用本地历史快照计算。</p>
+      </section>
+
+      <section class="coverage-strip" id="dataCoverage" aria-label="数据覆盖状态"></section>
+      <nav class="category-filter" id="categoryFilter" aria-label="UP主分类"></nav>
+
+      <section class="rank-surface">
+        <div class="rank-head">
+          <span>排行</span>
+          <span>UP主信息</span>
+          <span>分类</span>
+          <span>充电人数</span>
+          <span id="periodColumn">新增充电人数</span>
+          <span>充电增长率</span>
+          <span>操作</span>
+        </div>
+
+        <div class="rank-list" id="rankList"></div>
+        <div class="empty-state" id="emptyState" hidden>没有找到匹配的 UP 主。</div>
+      </section>
+
+      <aside class="analysis-panel" id="analysisPanel" aria-label="UP主分析" hidden>
+        <button class="panel-close" id="panelClose" type="button" aria-label="关闭分析">×</button>
+        <div class="panel-person">
+          <img id="panelAvatar" alt="" />
+          <div>
+            <span id="panelRank">#1</span>
+            <h2 id="panelName">UP主</h2>
+            <p id="panelCategory">分类</p>
+          </div>
+        </div>
+        <div class="panel-stats">
+          <div>
+            <span>充电人数</span>
+            <strong id="panelTotal">0</strong>
+          </div>
+          <div>
+            <span id="panelNewLabel">月新增</span>
+            <strong id="panelNew">0</strong>
+          </div>
+        </div>
+        <section class="sparkline-block">
+          <span class="section-label">趋势</span>
+          <div class="spark-bars" id="sparkBars"></div>
+        </section>
+        <a class="space-link" id="spaceLink" href="#" target="_blank" rel="noreferrer">打开 B站空间</a>
+      </aside>
+    </main>
+
+    <script type="module" src="/charge/app.js"></script>
+  </body>
+</html>

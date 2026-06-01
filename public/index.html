@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 视频总结</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Visual Video Summarizer</p>
+            <h1>AI 视频总结</h1>
+          </div>
+          <div class="status" id="modeStatus">本地待命</div>
+        </header>
+
+        <section class="entry-grid">
+          <form class="entry-panel" id="linkForm">
+            <div class="entry-title">
+              <span>链接字幕总结</span>
+              <small>YouTube / B站 / BibiGPT</small>
+            </div>
+            <label class="field">
+              <span>视频链接</span>
+              <input
+                id="videoUrl"
+                name="url"
+                type="url"
+                placeholder="粘贴 YouTube、B站视频或 BibiGPT 内容页链接"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <button type="submit" id="linkButton">总结字幕</button>
+          </form>
+
+          <form class="entry-panel" id="uploadForm">
+            <div class="entry-title">
+              <span>本地视觉分析</span>
+              <small>上传 / 路径</small>
+            </div>
+            <label class="field file-field">
+              <span>上传视频</span>
+              <input id="videoFile" name="video" type="file" accept="video/*" />
+            </label>
+            <label class="field file-field">
+              <span>字幕文件</span>
+              <input id="subtitleFile" name="subtitle" type="file" accept=".srt,text/plain" />
+            </label>
+            <label class="field">
+              <span>本机路径</span>
+              <input
+                id="localVideoPath"
+                name="path"
+                type="text"
+                placeholder="/Volumes/北海酒/..."
+                autocomplete="off"
+              />
+            </label>
+            <label class="field">
+              <span>补充背景</span>
+              <input id="uploadContext" name="context" type="text" placeholder="可选：视频主题、会议名称、课程标题" />
+            </label>
+            <button type="submit" id="uploadButton">视觉分析</button>
+          </form>
+        </section>
+
+        <div class="progress" id="progress" hidden>
+          <span></span>
+          <strong id="progressText">正在处理内容</strong>
+        </div>
+
+        <section class="result-layout" id="result" hidden>
+          <article class="summary-pane">
+            <div class="video-head">
+              <img id="thumbnail" alt="" />
+              <div>
+                <p class="eyebrow" id="uploader"></p>
+                <h2 id="videoTitle"></h2>
+                <p id="videoMeta"></p>
+                <p class="source-notice" id="sourceNotice" hidden></p>
+              </div>
+            </div>
+
+            <section class="plain-section" id="chaptersSection">
+              <div class="section-title timeline-title">
+                <div class="timeline-title-main">
+                  <span id="timelineTitle">时间线</span>
+                  <small id="timelineSubtitle">原始字幕 / 对应总结</small>
+                </div>
+                <div class="timeline-controls" id="timelineControls" hidden>
+                  <label for="subtitleGroupRange">字幕分组</label>
+                  <input id="subtitleGroupRange" type="range" min="1" max="10" step="1" value="5" />
+                  <output id="subtitleGroupValue" for="subtitleGroupRange">5条</output>
+                </div>
+              </div>
+              <div class="timeline" id="chapters"></div>
+            </section>
+          </article>
+
+          <aside class="visual-pane">
+            <section class="plain-section" id="visualSection">
+              <div class="section-title">
+                <span>视觉化总结</span>
+                <small>关键帧 / 场景</small>
+              </div>
+              <p class="overview" id="visualOverview"></p>
+              <ul class="bullet-list compact" id="visualTakeaways"></ul>
+            </section>
+
+            <section class="plain-section" id="framesSection">
+              <div class="section-title">
+                <span>画面证据</span>
+                <small id="frameCount"></small>
+              </div>
+              <div class="frame-grid" id="frames"></div>
+            </section>
+          </aside>
+        </section>
+
+        <section class="empty-state" id="emptyState">
+          <div class="scanline"></div>
+          <div>
+            <p class="eyebrow">Ready</p>
+            <h2>粘贴视频链接做字幕总结，需要细看画面时再上传本地视频。</h2>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
